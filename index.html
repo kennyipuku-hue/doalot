@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>doalot.co.za — Websites for South African small businesses</title>
+<meta name="description" content="doalot.co.za builds fast, good-looking websites for barbershops, spas and small businesses across South Africa. Static sites, online stores, and custom builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12141c;
+    --ink-soft:#1b1e29;
+    --ink-line:#2a2e3d;
+    --paper:#faf9f6;
+    --paper-soft:#f0eee7;
+    --paper-line:#e2ded3;
+    --violet:#6c5ce7;
+    --violet-dim:#5647c9;
+    --mint:#00d9a3;
+    --coral:#ff5470;
+    --coral-dim:#e8415f;
+    --gold:#e0ab45;
+    --rose:#d9a3a0;
+    --text-dark:#1a1c25;
+    --text-mute:#5b5f6e;
+    --text-on-ink:#f3f2ee;
+    --text-on-ink-mute:#9a9db0;
+    --radius:14px;
+    --shadow: 0 20px 50px -20px rgba(18,20,28,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} .wrap{padding:0 20px;} }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    border:1px solid transparent;
+    font-weight:600;
+    font-size:15px;
+    line-height:1;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-coral{background:var(--coral); color:#fff;}
+  .btn-coral:hover{background:var(--coral-dim); box-shadow:0 10px 24px -8px rgba(255,84,112,.55);}
+  .btn-ink{background:var(--ink); color:var(--text-on-ink);}
+  .btn-ink:hover{background:#000;}
+  .btn-ghost-dark{background:transparent; color:var(--text-on-ink); border-color:rgba(255,255,255,.28);}
+  .btn-ghost-dark:hover{border-color:rgba(255,255,255,.6); background:rgba(255,255,255,.06);}
+  .btn-ghost-light{background:transparent; color:var(--text-dark); border-color:var(--paper-line);}
+  .btn-ghost-light:hover{border-color:var(--text-dark);}
+  .btn-sm{padding:10px 18px; font-size:13px;}
+  .btn-block{width:100%; justify-content:center;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(250,249,246,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    max-width:1160px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:19px;
+    color:var(--text-dark);
+    text-decoration:none;
+  }
+  .logo-mark{
+    width:26px; height:26px; border-radius:7px;
+    background:linear-gradient(135deg,var(--violet),var(--mint));
+    position:relative; flex:none;
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute; inset:6px;
+    background:var(--paper);
+    border-radius:3px;
+  }
+  .navlinks{display:flex; gap:32px; list-style:none; margin:0; padding:0;}
+  .navlinks a{
+    text-decoration:none; font-size:14.5px; font-weight:500; color:var(--text-mute);
+    transition:color .15s ease;
+  }
+  .navlinks a:hover{color:var(--text-dark);}
+  .navright{display:flex; align-items:center; gap:22px;}
+  .navburger{display:none;}
+  @media (max-width:860px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--text-on-ink);
+    position:relative;
+    overflow:hidden;
+    padding:110px 0 90px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 70% 60% at 30% 20%, #000 40%, transparent 85%);
+    z-index:0;
+  }
+  .hero-canvas{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    z-index:0;
+    opacity:.55;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:940px){ .hero-inner{grid-template-columns:1fr;} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11.5px; color:var(--mint);
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:""; width:6px; height:6px; border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 0 4px rgba(0,217,163,.18);
+  }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,54px);
+    line-height:1.06;
+    font-weight:700;
+  }
+  .hero h1 em{ font-style:normal; color:var(--mint); }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--text-on-ink-mute);
+    max-width:480px;
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .hero-meta{
+    margin-top:44px; display:flex; gap:34px; flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700;}
+  .hero-meta span{
+    display:block; font-family:'Inter',sans-serif; font-weight:400;
+    font-size:12.5px; color:var(--text-on-ink-mute); margin-top:2px;
+  }
+
+  /* browser mockup */
+  .browser{
+    background:var(--ink-soft);
+    border:1px solid var(--ink-line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 14px;
+    border-bottom:1px solid var(--ink-line);
+  }
+  .browser-dot{width:9px; height:9px; border-radius:50%; background:#3a3f52;}
+  .browser-url{
+    margin-left:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--text-on-ink-mute);
+    background:var(--ink);
+    padding:5px 12px;
+    border-radius:6px;
+    flex:1;
+  }
+  .browser-live{
+    margin-left:auto;
+    display:flex; align-items:center; gap:6px;
+    font-size:10px; color:var(--mint);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .browser-live::before{
+    content:""; width:6px; height:6px; border-radius:50%; background:var(--mint);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .browser-body{padding:20px;}
+  .build-row{
+    height:14px; border-radius:5px;
+    background:linear-gradient(90deg,var(--ink-line),#333852);
+    margin-bottom:10px;
+    opacity:0; transform:translateY(8px);
+    animation:rise .5s ease forwards;
+  }
+  .build-row.w60{width:60%;}
+  .build-row.w40{width:40%;}
+  .build-row.w90{width:90%;}
+  .build-hero{
+    height:90px; border-radius:10px;
+    background:linear-gradient(135deg, rgba(108,92,231,.5), rgba(0,217,163,.35));
+    margin:16px 0;
+    opacity:0; transform:translateY(8px);
+    animation:rise .5s ease forwards;
+  }
+  .build-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px;}
+  .build-card{
+    height:52px; border-radius:8px; background:var(--ink-line);
+    opacity:0; transform:translateY(8px);
+    animation:rise .5s ease forwards;
+  }
+  .build-btn{
+    margin-top:16px; width:120px; height:30px; border-radius:999px;
+    background:var(--coral);
+    opacity:0; transform:translateY(8px);
+    animation:rise .5s ease forwards;
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .build-row:nth-child(1){animation-delay:.1s}
+  .build-hero{animation-delay:.3s}
+  .build-row.w60{animation-delay:.55s}
+  .build-row.w90{animation-delay:.68s}
+  .build-row.w40{animation-delay:.8s}
+  .build-grid .build-card:nth-child(1){animation-delay:.95s}
+  .build-grid .build-card:nth-child(2){animation-delay:1.05s}
+  .build-grid .build-card:nth-child(3){animation-delay:1.15s}
+  .build-btn{animation-delay:1.3s}
+
+  /* ---------- Section headings ---------- */
+  .kicker{
+    font-size:11.5px; color:var(--violet); margin-bottom:14px; display:block;
+  }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px); font-weight:700; }
+  .section-head p{ margin-top:14px; color:var(--text-mute); font-size:16px; line-height:1.6; }
+  .section-head.on-ink p{ color:var(--text-on-ink-mute); }
+
+  /* ---------- Showcase ---------- */
+  .showcase-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+  }
+  @media (max-width:800px){ .showcase-grid{grid-template-columns:1fr;} }
+  .show-card{
+    background:#fff;
+    border:1px solid var(--paper-line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .show-mock{ padding:16px; }
+  .show-mock-bar{
+    display:flex; align-items:center; gap:6px; margin-bottom:12px;
+  }
+  .show-dot{width:8px;height:8px;border-radius:50%; background:#d8d5cb;}
+  .show-card-foot{
+    padding:20px 22px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    border-top:1px solid var(--paper-line);
+  }
+  .show-card-foot h4{font-size:17px;}
+  .show-card-foot p{font-size:13.5px; color:var(--text-mute); margin-top:4px;}
+
+  /* barbershop mini mock */
+  .mock--barber{ background:#191512; border-radius:10px; padding:18px; color:#efe6da; }
+  .mock--barber .m-nav{ display:flex; justify-content:space-between; align-items:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; margin-bottom:14px;}
+  .mock--barber .m-tag{ font-family:'JetBrains Mono'; font-size:9px; color:var(--gold); letter-spacing:.1em; }
+  .mock--barber .m-hero{
+    background:linear-gradient(160deg,#2a211a,#191512 70%);
+    border:1px solid #3a2f24;
+    border-radius:8px; padding:22px 16px; text-align:center; margin-bottom:12px;
+  }
+  .mock--barber .m-hero h5{ font-family:'Space Grotesk'; font-size:17px; margin-bottom:6px;}
+  .mock--barber .m-hero span{ font-size:11px; color:#c9a86a; }
+  .mock--barber .m-row{ display:flex; gap:8px; }
+  .mock--barber .m-chip{
+    flex:1; height:34px; border-radius:6px; background:#241d17;
+    border:1px solid #3a2f24;
+  }
+
+  /* spa mini mock */
+  .mock--spa{ background:#f3ede7; border-radius:10px; padding:18px; color:#4a3f3a; }
+  .mock--spa .m-nav{ display:flex; justify-content:space-between; align-items:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; margin-bottom:14px;}
+  .mock--spa .m-tag{ font-family:'JetBrains Mono'; font-size:9px; color:#a97f78; letter-spacing:.1em; }
+  .mock--spa .m-hero{
+    background:linear-gradient(160deg,#e9dcd4,#f3ede7 70%);
+    border:1px solid #ddccc0;
+    border-radius:8px; padding:22px 16px; text-align:center; margin-bottom:12px;
+  }
+  .mock--spa .m-hero h5{ font-family:'Space Grotesk'; font-size:17px; margin-bottom:6px;}
+  .mock--spa .m-hero span{ font-size:11px; color:#a97f78; }
+  .mock--spa .m-row{ display:flex; gap:8px; }
+  .mock--spa .m-chip{
+    flex:1; height:34px; border-radius:999px; background:#e9dcd4;
+    border:1px solid #ddccc0;
+  }
+
+  /* ---------- Templates ---------- */
+  .templates{ background:var(--paper-soft); }
+  .tabs{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:38px;
+    border-bottom:1px solid var(--paper-line); padding-bottom:0;
+  }
+  .tab{
+    padding:11px 18px; border-radius:10px 10px 0 0; font-size:14px; font-weight:600;
+    color:var(--text-mute); background:transparent; border:none;
+    border-bottom:2px solid transparent;
+    transform:translateY(1px);
+  }
+  .tab.active{ color:var(--text-dark); border-bottom:2px solid var(--violet); }
+  .tpl-grid{
+    display:none;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .tpl-grid.active{ display:grid; }
+  @media (max-width:900px){ .tpl-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .tpl-grid{grid-template-columns:1fr;} }
+  .tpl-card{
+    background:#fff; border:2px solid var(--paper-line); border-radius:12px;
+    padding:14px; cursor:pointer; text-align:left; position:relative;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .tpl-card:hover{ transform:translateY(-3px); }
+  .tpl-card.selected{ border-color:var(--violet); box-shadow:0 0 0 3px rgba(108,92,231,.15); }
+  .tpl-badge{
+    position:absolute; top:10px; right:10px;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--violet); color:#fff; font-size:13px;
+    display:none; align-items:center; justify-content:center;
+  }
+  .tpl-card.selected .tpl-badge{ display:flex; }
+  .tpl-thumb{
+    height:100px; border-radius:8px; margin-bottom:12px;
+    display:grid; gap:5px; padding:10px; grid-template-rows:auto 1fr;
+  }
+  .tpl-thumb .t-bar{height:8px; border-radius:3px; opacity:.9;}
+  .tpl-thumb .t-blocks{display:grid; gap:5px;}
+  .tpl-thumb.layout-1{ grid-template-rows:22px 1fr; }
+  .tpl-thumb.layout-1 .t-blocks{ grid-template-columns:1fr; }
+  .tpl-thumb.layout-2 .t-blocks{ grid-template-columns:1fr 1fr; }
+  .tpl-thumb.layout-3 .t-blocks{ grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
+  .tpl-thumb.layout-4 .t-blocks{ grid-template-columns:1fr 1fr 1fr; }
+  .tpl-thumb .t-block{ border-radius:5px; }
+  .tpl-card h4{ font-size:14.5px; margin-bottom:3px; }
+  .tpl-card p{ font-size:12px; color:var(--text-mute); }
+
+  /* per business type accent for thumbs */
+  .cat-barber .t-bar{ background:#3a2f24; }
+  .cat-barber .t-block{ background:#e6d3ad; }
+  .cat-spa .t-bar{ background:#c9aaa5; }
+  .cat-spa .t-block{ background:#ecd9d1; }
+  .cat-restaurant .t-bar{ background:#7a2e2e; }
+  .cat-restaurant .t-block{ background:#f0c9a0; }
+  .cat-retail .t-bar{ background:#26314f; }
+  .cat-retail .t-block{ background:#cfd8f0; }
+
+  .tpl-note{
+    margin-top:26px; display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:14px;
+    background:#fff; border:1px solid var(--paper-line); border-radius:12px;
+    padding:16px 20px;
+  }
+  .tpl-note p{ font-size:14px; }
+  .tpl-note strong{ color:var(--violet); }
+
+  /* ---------- Packages ---------- */
+  .packages{ background:var(--ink); color:var(--text-on-ink); }
+  .pkg-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  @media (max-width:900px){ .pkg-grid{grid-template-columns:1fr;} }
+  .pkg-card{
+    background:var(--ink-soft); border:1px solid var(--ink-line); border-radius:16px;
+    padding:32px 28px; display:flex; flex-direction:column; gap:20px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pkg-card:hover{ transform:translateY(-4px); }
+  .pkg-card.featured{ border-color:var(--mint); position:relative; }
+  .pkg-flag{
+    position:absolute; top:-13px; left:28px;
+    background:var(--mint); color:#0a2b22; font-size:11px; font-weight:700;
+    padding:5px 12px; border-radius:999px;
+  }
+  .pkg-name{ font-family:'JetBrains Mono'; font-size:12px; color:var(--text-on-ink-mute); }
+  .pkg-price{ font-size:34px; font-weight:700; font-family:'Space Grotesk'; }
+  .pkg-price span{ font-size:14px; color:var(--text-on-ink-mute); font-weight:400; font-family:'Inter'; }
+  .pkg-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:11px; flex:1; }
+  .pkg-list li{ font-size:14px; color:var(--text-on-ink-mute); display:flex; gap:10px; align-items:flex-start; }
+  .pkg-list li::before{ content:"✓"; color:var(--mint); font-weight:700; flex:none; }
+
+  /* ---------- Reviews ---------- */
+  .rev-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:900px){ .rev-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:620px){ .rev-grid{grid-template-columns:1fr;} }
+  .rev-card{
+    background:#fff; border:1px solid var(--paper-line); border-radius:14px; padding:26px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .stars{ color:var(--gold); letter-spacing:2px; font-size:14px; }
+  .rev-card p.quote{ font-size:14.5px; line-height:1.65; color:var(--text-dark); }
+  .rev-who{ display:flex; align-items:center; gap:12px; margin-top:auto; }
+  .rev-avatar{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; font-size:14px; color:#fff;
+  }
+  .rev-who h5{ font-size:14px; }
+  .rev-who span{ font-size:12.5px; color:var(--text-mute); }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{
+    background:linear-gradient(135deg,var(--violet),#4a3fc9);
+    color:#fff; text-align:center; border-radius:24px;
+    padding:64px 32px; margin:0 28px;
+  }
+  .final-cta h2{ font-size:clamp(26px,4vw,38px); margin-bottom:14px; }
+  .final-cta p{ color:rgba(255,255,255,.82); max-width:480px; margin:0 auto 30px; font-size:16px; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--ink); color:var(--text-on-ink-mute); padding:60px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:50px; }
+  @media (max-width:700px){ .foot-grid{grid-template-columns:1fr;} }
+  .foot-grid h5{ color:var(--text-on-ink); font-size:13px; margin-bottom:16px; }
+  .foot-grid ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+  .foot-grid a{ text-decoration:none; font-size:14px; color:var(--text-on-ink-mute); }
+  .foot-grid a:hover{ color:#fff; }
+  .foot-bottom{
+    border-top:1px solid var(--ink-line); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12.5px;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(18,20,28,.6);
+    backdrop-filter:blur(3px);
+    display:none; align-items:flex-start; justify-content:center;
+    padding:40px 18px; z-index:100; overflow-y:auto;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background:#fff; border-radius:20px; width:100%; max-width:640px;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.5);
+    animation:modalIn .25s ease;
+  }
+  @keyframes modalIn{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+  .modal-head{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    padding:26px 28px 18px; border-bottom:1px solid var(--paper-line);
+  }
+  .modal-head h3{ font-size:21px; }
+  .modal-head p{ font-size:13.5px; color:var(--text-mute); margin-top:6px; }
+  .modal-close{
+    background:var(--paper-soft); border:none; width:32px; height:32px; border-radius:50%;
+    font-size:16px; flex:none; color:var(--text-mute);
+  }
+  .modal-close:hover{ background:var(--paper-line); }
+  .modal-body{ padding:24px 28px 28px; display:flex; flex-direction:column; gap:26px; }
+  .f-group h4{
+    font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--violet);
+    font-family:'JetBrains Mono'; margin-bottom:14px;
+  }
+  .f-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:12px; }
+  @media (max-width:520px){ .f-row{grid-template-columns:1fr;} }
+  label.f-label{ display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea{
+    width:100%; padding:11px 13px; border-radius:9px; border:1px solid var(--paper-line);
+    font-family:'Inter'; font-size:14px; background:var(--paper); color:var(--text-dark);
+  }
+  input:focus, select:focus, textarea:focus{ outline:2px solid var(--violet); outline-offset:1px; }
+  textarea{ resize:vertical; min-height:90px; }
+  .upload-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .upload-box{
+    flex:1; min-width:200px;
+    border:1.5px dashed var(--paper-line); border-radius:12px; padding:18px;
+    text-align:center; cursor:pointer;
+  }
+  .upload-box:hover{ border-color:var(--violet); }
+  .upload-box p{ font-size:13px; font-weight:600; }
+  .upload-box span{ font-size:11.5px; color:var(--text-mute); display:block; margin-top:4px; }
+  .thumbs{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .thumb{
+    width:52px; height:52px; border-radius:8px; overflow:hidden; position:relative;
+    border:1px solid var(--paper-line);
+  }
+  .thumb img{ width:100%; height:100%; object-fit:cover; }
+  .thumb button{
+    position:absolute; top:1px; right:1px; width:16px; height:16px; border-radius:50%;
+    background:rgba(0,0,0,.65); color:#fff; border:none; font-size:10px; line-height:1;
+  }
+  .color-row{ display:flex; gap:18px; flex-wrap:wrap; }
+  .color-field{ display:flex; align-items:center; gap:10px; }
+  .color-field input[type=color]{
+    width:42px; height:42px; padding:0; border:1px solid var(--paper-line); border-radius:10px; background:none;
+  }
+  .color-field div span{ display:block; font-size:12.5px; color:var(--text-mute); }
+  .chip-select{ display:flex; gap:10px; flex-wrap:wrap; }
+  .chip{
+    padding:9px 14px; border-radius:999px; border:1.5px solid var(--paper-line); font-size:13px; font-weight:600;
+    background:#fff; color:var(--text-mute);
+  }
+  .chip.active{ border-color:var(--violet); color:var(--violet); background:#f2f0fd; }
+  .selection-tag{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; background:var(--paper-soft);
+    padding:8px 12px; border-radius:9px; color:var(--text-mute); margin-top:4px;
+  }
+  .selection-tag strong{ color:var(--text-dark); }
+  .modal-submit-row{ display:flex; align-items:center; gap:14px; justify-content:flex-end; margin-top:4px; }
+  .required-note{ font-size:12px; color:var(--text-mute); margin-right:auto; }
+  .success-view{ text-align:center; padding:30px 10px 10px; }
+  .success-icon{
+    width:56px; height:56px; border-radius:50%; background:#e6faf3; color:var(--mint);
+    display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 18px;
+  }
+  .success-view h3{ font-size:20px; margin-bottom:8px; }
+  .success-view p{ font-size:14px; color:var(--text-mute); max-width:380px; margin:0 auto; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo"><span class="logo-mark"></span>doalot<span style="color:var(--violet)">.co.za</span></a>
+    <ul class="navlinks">
+      <li><a href="#showcase">Examples</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="navright">
+      <button class="btn btn-coral btn-sm js-begin">Begin my website</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="webCanvas" class="hero-canvas"></canvas>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow mono">Web design & development · South Africa</span>
+      <h1>We build the website.<br>You <em>do a lot</em> more business.</h1>
+      <p class="lede">doalot.co.za designs and builds websites for barbershops, spas, restaurants and small businesses across South Africa — from a simple online presence to a full online store.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-coral js-begin">Begin my website</button>
+        <a href="#templates" class="btn btn-ghost-dark">Browse templates</a>
+      </div>
+      <div class="hero-meta">
+        <div>3–10 days<span>average turnaround</span></div>
+        <div>16<span>ready-made templates</span></div>
+        <div>R2,500<span>starting price</span></div>
+      </div>
+    </div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+        <span class="browser-url">yourbusiness.co.za</span>
+        <span class="browser-live">live preview</span>
+      </div>
+      <div class="browser-body">
+        <div class="build-row w40"></div>
+        <div class="build-hero"></div>
+        <div class="build-row w90"></div>
+        <div class="build-row w60"></div>
+        <div class="build-grid">
+          <div class="build-card"></div>
+          <div class="build-card"></div>
+          <div class="build-card"></div>
+        </div>
+        <div class="build-btn"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker mono">See it before you build it</span>
+      <h2>Two small businesses, two completely different websites.</h2>
+      <p>Your website should look like your trade, not a generic template. Here's how the same starting process turns into very different results for a barbershop and a spa.</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="show-card">
+        <div class="show-mock">
+          <div class="show-mock-bar"><span class="show-dot"></span><span class="show-dot"></span><span class="show-dot"></span></div>
+          <div class="mock--barber">
+            <div class="m-nav"><span>FADE&nbsp;CO.</span><span class="m-tag">Book now</span></div>
+            <div class="m-hero">
+              <h5>Sharp cuts, since 2018</h5>
+              <span>Cape Town · Open till late</span>
+            </div>
+            <div class="m-row">
+              <div class="m-chip"></div><div class="m-chip"></div><div class="m-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="show-card-foot">
+          <div>
+            <h4>Barbershop example</h4>
+            <p>Bold, dark, confident — built to get bookings.</p>
+          </div>
+          <button class="btn btn-ghost-light btn-sm js-begin" data-biz="Barber Shop">Begin my website</button>
+        </div>
+      </div>
+      <div class="show-card">
+        <div class="show-mock">
+          <div class="show-mock-bar"><span class="show-dot"></span><span class="show-dot"></span><span class="show-dot"></span></div>
+          <div class="mock--spa">
+            <div class="m-nav"><span>Lumé Spa</span><span class="m-tag">Book a treatment</span></div>
+            <div class="m-hero">
+              <h5>Slow down, breathe in</h5>
+              <span>Johannesburg · By appointment</span>
+            </div>
+            <div class="m-row">
+              <div class="m-chip"></div><div class="m-chip"></div><div class="m-chip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="show-card-foot">
+          <div>
+            <h4>Spa example</h4>
+            <p>Soft, calm, spacious — built to build trust.</p>
+          </div>
+          <button class="btn btn-ghost-light btn-sm js-begin" data-biz="Spa & Wellness">Begin my website</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="templates" id="templates">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker mono">Pick a starting point</span>
+      <h2>16 templates, 4 for every kind of business.</h2>
+      <p>Choose the one closest to what you want — we'll customise it with your colours, photos and content. Or skip this and describe your own idea in the form.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="barber">Barber Shop</button>
+      <button class="tab" data-tab="spa">Spa & Wellness</button>
+      <button class="tab" data-tab="restaurant">Restaurant & Café</button>
+      <button class="tab" data-tab="retail">Retail Store</button>
+    </div>
+
+    <!-- BARBER -->
+    <div class="tpl-grid active cat-barber" data-panel="barber">
+      <button class="tpl-card" data-name="The Chair" data-cat="Barber Shop">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-1"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div></div></div>
+        <h4>The Chair</h4><p>Single-page, booking-first</p>
+      </button>
+      <button class="tpl-card" data-name="Clipper" data-cat="Barber Shop">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-2"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Clipper</h4><p>Split hero, price list</p>
+      </button>
+      <button class="tpl-card" data-name="Fade Studio" data-cat="Barber Shop">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-3"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Fade Studio</h4><p>Gallery-led, multi-page</p>
+      </button>
+      <button class="tpl-card" data-name="Barber Co." data-cat="Barber Shop">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-4"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Barber Co.</h4><p>Team & service grid</p>
+      </button>
+    </div>
+
+    <!-- SPA -->
+    <div class="tpl-grid cat-spa" data-panel="spa">
+      <button class="tpl-card" data-name="Stillness" data-cat="Spa & Wellness">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-1"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div></div></div>
+        <h4>Stillness</h4><p>Full-bleed calm hero</p>
+      </button>
+      <button class="tpl-card" data-name="Lumé" data-cat="Spa & Wellness">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-2"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Lumé</h4><p>Treatments side-by-side</p>
+      </button>
+      <button class="tpl-card" data-name="Serene" data-cat="Spa & Wellness">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-3"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Serene</h4><p>Story-driven, multi-page</p>
+      </button>
+      <button class="tpl-card" data-name="Wellhaus" data-cat="Spa & Wellness">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-4"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Wellhaus</h4><p>Packages & booking grid</p>
+      </button>
+    </div>
+
+    <!-- RESTAURANT -->
+    <div class="tpl-grid cat-restaurant" data-panel="restaurant">
+      <button class="tpl-card" data-name="The Table" data-cat="Restaurant & Café">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-1"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div></div></div>
+        <h4>The Table</h4><p>Menu-first, single page</p>
+      </button>
+      <button class="tpl-card" data-name="Brew Bar" data-cat="Restaurant & Café">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-2"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Brew Bar</h4><p>Split hero, order online</p>
+      </button>
+      <button class="tpl-card" data-name="Kitchen" data-cat="Restaurant & Café">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-3"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Kitchen</h4><p>Gallery, reservations</p>
+      </button>
+      <button class="tpl-card" data-name="Bistro Co." data-cat="Restaurant & Café">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-4"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Bistro Co.</h4><p>Multi-page with events</p>
+      </button>
+    </div>
+
+    <!-- RETAIL -->
+    <div class="tpl-grid cat-retail" data-panel="retail">
+      <button class="tpl-card" data-name="Shopfront" data-cat="Retail Store">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-1"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div></div></div>
+        <h4>Shopfront</h4><p>Single page, catalogue</p>
+      </button>
+      <button class="tpl-card" data-name="Rack & Row" data-cat="Retail Store">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-2"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Rack & Row</h4><p>Split hero, categories</p>
+      </button>
+      <button class="tpl-card" data-name="Market" data-cat="Retail Store">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-3"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Market</h4><p>Full online store</p>
+      </button>
+      <button class="tpl-card" data-name="Storefront Co." data-cat="Retail Store">
+        <span class="tpl-badge">✓</span>
+        <div class="tpl-thumb layout-4"><div class="t-bar"></div><div class="t-blocks"><div class="t-block"></div><div class="t-block"></div><div class="t-block"></div></div></div>
+        <h4>Storefront Co.</h4><p>Grid catalogue, filters</p>
+      </button>
+    </div>
+
+    <div class="tpl-note">
+      <p id="tplNoteText">No template selected yet — pick one above, or tell us your own idea in the form.</p>
+      <button class="btn btn-ink btn-sm js-begin">Begin my website</button>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="section-head on-ink">
+      <span class="kicker mono" style="color:var(--mint)">Choose how far you want to go</span>
+      <h2>A package for every stage of your business.</h2>
+      <p>Start small and grow into it, or go straight for the full build. Every package includes a mobile-friendly design and a free 30-minute consultation.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card" data-pkg="Basic (Static)">
+        <div>
+          <span class="pkg-name mono">Basic</span>
+          <div class="pkg-price">R2,500<span> once-off</span></div>
+        </div>
+        <ul class="pkg-list">
+          <li>Up to 5 pages</li>
+          <li>Mobile-friendly design</li>
+          <li>Contact & enquiry form</li>
+          <li>Google Maps & business hours</li>
+          <li>Basic SEO setup</li>
+          <li>1 round of revisions</li>
+        </ul>
+        <button class="btn btn-ghost-dark btn-block js-begin" data-pkg="Basic (Static)">Choose Basic</button>
+      </div>
+      <div class="pkg-card featured" data-pkg="Standard (E-commerce)">
+        <span class="pkg-flag">Most popular</span>
+        <div>
+          <span class="pkg-name mono">Standard</span>
+          <div class="pkg-price">R6,500<span> once-off</span></div>
+        </div>
+        <ul class="pkg-list">
+          <li>Everything in Basic</li>
+          <li>Full online store</li>
+          <li>Payment gateway setup (PayFast, Yoco, etc.)</li>
+          <li>Product & inventory management</li>
+          <li>Order & customer notifications</li>
+          <li>2 rounds of revisions</li>
+        </ul>
+        <button class="btn btn-coral btn-block js-begin" data-pkg="Standard (E-commerce)">Choose Standard</button>
+      </div>
+      <div class="pkg-card" data-pkg="Pro Enterprise">
+        <div>
+          <span class="pkg-name mono">Pro Enterprise</span>
+          <div class="pkg-price">From R15,000<span> once-off</span></div>
+        </div>
+        <ul class="pkg-list">
+          <li>Everything in Standard</li>
+          <li>Custom features & integrations</li>
+          <li>Bookings, memberships or multi-branch support</li>
+          <li>Priority build & dedicated support</li>
+          <li>Ongoing maintenance option</li>
+          <li>Unlimited revisions during build</li>
+        </ul>
+        <button class="btn btn-ghost-dark btn-block js-begin" data-pkg="Pro Enterprise">Choose Pro Enterprise</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker mono">Client reviews</span>
+      <h2>What business owners say after launch.</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Our bookings went up within the first two weeks of the new site going live. The barbershop template fit us perfectly and doalot tweaked it exactly how we wanted."</p>
+        <div class="rev-who">
+          <div class="rev-avatar" style="background:var(--gold)">TM</div>
+          <div><h5>Thabo M.</h5><span>Fade Co., Cape Town</span></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I sent them two example sites I liked and a few phone photos, and they turned it into something even better. The whole process took under a week."</p>
+        <div class="rev-who">
+          <div class="rev-avatar" style="background:var(--rose)">LN</div>
+          <div><h5>Lerato N.</h5><span>Lumé Spa, Johannesburg</span></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We upgraded from the Basic to the Standard package once we were ready to sell online. Setup for payments was quick and support has been excellent."</p>
+        <div class="rev-who">
+          <div class="rev-avatar" style="background:var(--mint)">RP</div>
+          <div><h5>Riaan P.</h5><span>Storefront Co., Pretoria</span></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The popup form made it so easy to explain what we wanted — we just uploaded our logo and photos and picked our colours. Didn't feel like a long process at all."</p>
+        <div class="rev-who">
+          <div class="rev-avatar" style="background:var(--violet)">ZK</div>
+          <div><h5>Zanele K.</h5><span>Brew Bar Café, Durban</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="final-cta">
+      <h2>Ready to get your business online?</h2>
+      <p>Tell us about your business, pick a look you like, and we'll take it from there.</p>
+      <button class="btn btn-ink js-begin">Begin my website</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="color:#fff; margin-bottom:14px; display:inline-flex;"><span class="logo-mark"></span>doalot.co.za</a>
+        <p style="font-size:13.5px; line-height:1.7; max-width:280px; margin-top:14px;">Websites for barbershops, spas, restaurants and small businesses across South Africa.</p>
+      </div>
+      <div>
+        <h5 class="mono">Navigate</h5>
+        <ul>
+          <li><a href="#showcase">Examples</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="mono">Get in touch</h5>
+        <ul>
+          <li><a href="mailto:hello@doalot.co.za">hello@doalot.co.za</a></li>
+          <li><a href="tel:+27100000000">+27 10 000 0000</a></li>
+          <li><a href="#">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 doalot.co.za — All rights reserved.</span>
+      <span>Made for South African small businesses.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3>Let's start building</h3>
+        <p>Tell us about your business — takes about 3 minutes.</p>
+      </div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+
+    <form id="enquiryForm" novalidate>
+      <div class="modal-body" id="modalBody">
+
+        <div class="f-group">
+          <h4>About your business</h4>
+          <div class="f-row">
+            <div>
+              <label class="f-label" for="bizName">Business name *</label>
+              <input type="text" id="bizName" name="bizName" required placeholder="e.g. Fade Co. Barbershop">
+            </div>
+            <div>
+              <label class="f-label" for="bizType">Type of business *</label>
+              <select id="bizType" name="bizType" required>
+                <option value="">Select one</option>
+                <option value="Barber Shop">Barber Shop</option>
+                <option value="Spa & Wellness">Spa & Wellness</option>
+                <option value="Restaurant & Café">Restaurant & Café</option>
+                <option value="Retail Store">Retail Store</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-row">
+            <div>
+              <label class="f-label" for="contactName">Your name *</label>
+              <input type="text" id="contactName" name="contactName" required placeholder="Full name">
+            </div>
+            <div>
+              <label class="f-label" for="contactEmail">Email *</label>
+              <input type="email" id="contactEmail" name="contactEmail" required placeholder="you@business.co.za">
+            </div>
+          </div>
+          <div>
+            <label class="f-label" for="contactPhone">Phone / WhatsApp</label>
+            <input type="tel" id="contactPhone" name="contactPhone" placeholder="+27 ...">
+          </div>
+        </div>
+
+        <div class="f-group">
+          <h4>Your website vision</h4>
+          <div>
+            <label class="f-label" for="conception">Describe what you'd like *</label>
+            <textarea id="conception" name="conception" required placeholder="Tell us about your business, what pages you need, and the feel you're going for."></textarea>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="f-label" for="exampleSite">A website you like (optional)</label>
+            <input type="url" id="exampleSite" name="exampleSite" placeholder="https://example.com">
+          </div>
+        </div>
+
+        <div class="f-group">
+          <h4>Uploads</h4>
+          <div class="upload-row">
+            <label class="upload-box" for="logoUpload">
+              <p>📁 Upload your logo</p>
+              <span>PNG, JPG or SVG</span>
+              <input type="file" id="logoUpload" accept="image/*" hidden>
+            </label>
+            <label class="upload-box" for="imagesUpload">
+              <p>🖼️ Upload website images</p>
+              <span>Photos of your business, up to 10 files</span>
+              <input type="file" id="imagesUpload" accept="image/*" multiple hidden>
+            </label>
+          </div>
+          <div class="thumbs" id="logoThumbs"></div>
+          <div class="thumbs" id="imageThumbs"></div>
+        </div>
+
+        <div class="f-group">
+          <h4>Colours</h4>
+          <div class="color-row">
+            <div class="color-field">
+              <input type="color" id="primaryColor" value="#6c5ce7">
+              <div><strong>Primary colour</strong><span id="primaryHex">#6C5CE7</span></div>
+            </div>
+            <div class="color-field">
+              <input type="color" id="secondaryColor" value="#00d9a3">
+              <div><strong>Secondary colour</strong><span id="secondaryHex">#00D9A3</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <h4>Template & package</h4>
+          <p style="font-size:13.5px; color:var(--text-mute); margin-bottom:12px;">These fill in automatically if you picked one on the page — or choose below.</p>
+          <div id="templateTag" class="selection-tag" style="display:none;">Template: <strong id="templateTagText"></strong></div>
+          <div class="chip-select" id="packageChips" style="margin-top:10px;">
+            <button type="button" class="chip" data-pkg="Basic (Static)">Basic (Static)</button>
+            <button type="button" class="chip" data-pkg="Standard (E-commerce)">Standard (E-commerce)</button>
+            <button type="button" class="chip" data-pkg="Pro Enterprise">Pro Enterprise</button>
+          </div>
+        </div>
+
+        <div class="modal-submit-row">
+          <span class="required-note">* required fields</span>
+          <button type="button" class="btn btn-ghost-light" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-coral">Send my brief</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="success-view" id="successView" style="display:none;">
+      <div class="success-icon">✓</div>
+      <h3>Thanks — your brief is in!</h3>
+      <p>We've received the details for <strong id="successBizName"></strong>. Someone from doalot.co.za will be in touch within one business day to confirm next steps.</p>
+      <div style="margin-top:26px;">
+        <button class="btn btn-ink" id="successClose">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---- Animated connecting-dots background ---- */
+  (function(){
+    var canvas = document.getElementById('webCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var hero = canvas.closest('.hero');
+    var dots = [];
+    var W, H, DPR;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var colors = ['108,92,231', '0,217,163', '255,84,112'];
+
+    function resize(){
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.offsetWidth;
+      H = hero.offsetHeight;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var count = Math.max(28, Math.min(70, Math.round((W * H) / 22000)));
+      dots = [];
+      for (var i = 0; i < count; i++){
+        dots.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 1,
+          c: colors[i % colors.length]
+        });
+      }
+    }
+
+    var linkDist = 130;
+
+    function step(){
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dots.length; i++){
+        var d = dots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0 || d.x > W) d.vx *= -1;
+        if (d.y < 0 || d.y > H) d.vy *= -1;
+        d.x = Math.max(0, Math.min(W, d.x));
+        d.y = Math.max(0, Math.min(H, d.y));
+      }
+      for (var i = 0; i < dots.length; i++){
+        for (var j = i + 1; j < dots.length; j++){
+          var a = dots[i], b = dots[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < linkDist){
+            ctx.strokeStyle = 'rgba(' + a.c + ',' + (0.16 * (1 - dist / linkDist)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for (var i = 0; i < dots.length; i++){
+        var d = dots[i];
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + d.c + ',0.85)';
+        ctx.fill();
+      }
+      if (!reduceMotion) requestAnimationFrame(step);
+    }
+
+    resize();
+    step();
+    var resizeTimer;
+    window.addEventListener('resize', function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 150);
+    });
+  })();
+
+  var overlay = document.getElementById('modalOverlay');
+  var closeBtn = document.getElementById('modalClose');
+  var cancelBtn = document.getElementById('cancelBtn');
+  var form = document.getElementById('enquiryForm');
+  var modalBody = document.getElementById('modalBody');
+  var successView = document.getElementById('successView');
+  var successClose = document.getElementById('successClose');
+  var bizTypeSelect = document.getElementById('bizType');
+  var templateTag = document.getElementById('templateTag');
+  var templateTagText = document.getElementById('templateTagText');
+  var selectedTemplate = null;
+
+  function openModal(){
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.js-begin').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal();
+      var biz = btn.getAttribute('data-biz');
+      if (biz) bizTypeSelect.value = biz;
+      var pkg = btn.getAttribute('data-pkg');
+      if (pkg) setPackage(pkg);
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  cancelBtn.addEventListener('click', closeModal);
+  successClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  /* ---- Tabs ---- */
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.tpl-grid').forEach(function(g){ g.classList.remove('active'); });
+      tab.classList.add('active');
+      document.querySelector('.tpl-grid[data-panel="'+tab.getAttribute('data-tab')+'"]').classList.add('active');
+    });
+  });
+
+  /* ---- Template selection ---- */
+  var tplNoteText = document.getElementById('tplNoteText');
+  document.querySelectorAll('.tpl-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      document.querySelectorAll('.tpl-card').forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+      var name = card.getAttribute('data-name');
+      var cat = card.getAttribute('data-cat');
+      selectedTemplate = name + ' (' + cat + ')';
+      tplNoteText.innerHTML = 'Selected template: <strong style="color:var(--violet)">' + name + '</strong> — ' + cat + '.';
+      templateTag.style.display = 'inline-flex';
+      templateTagText.textContent = selectedTemplate;
+      bizTypeSelect.value = cat;
+    });
+  });
+
+  /* ---- Package selection ---- */
+  var selectedPackage = null;
+  function setPackage(pkg){
+    selectedPackage = pkg;
+    document.querySelectorAll('#packageChips .chip').forEach(function(c){
+      c.classList.toggle('active', c.getAttribute('data-pkg') === pkg);
+    });
+  }
+  document.querySelectorAll('#packageChips .chip').forEach(function(chip){
+    chip.addEventListener('click', function(){ setPackage(chip.getAttribute('data-pkg')); });
+  });
+
+  /* ---- Colours ---- */
+  var primaryColor = document.getElementById('primaryColor');
+  var secondaryColor = document.getElementById('secondaryColor');
+  var primaryHex = document.getElementById('primaryHex');
+  var secondaryHex = document.getElementById('secondaryHex');
+  primaryColor.addEventListener('input', function(){ primaryHex.textContent = primaryColor.value.toUpperCase(); });
+  secondaryColor.addEventListener('input', function(){ secondaryHex.textContent = secondaryColor.value.toUpperCase(); });
+
+  /* ---- Uploads ---- */
+  function wireUpload(inputId, thumbsId, multiple){
+    var input = document.getElementById(inputId);
+    var thumbs = document.getElementById(thumbsId);
+    var files = [];
+    input.addEventListener('change', function(){
+      var newFiles = Array.prototype.slice.call(input.files);
+      files = multiple ? files.concat(newFiles) : newFiles;
+      renderThumbs();
+      input.value = '';
+    });
+    function renderThumbs(){
+      thumbs.innerHTML = '';
+      files.forEach(function(file, i){
+        var reader = new FileReader();
+        reader.onload = function(e){
+          var div = document.createElement('div');
+          div.className = 'thumb';
+          div.innerHTML = '<img src="'+e.target.result+'" alt="'+file.name+'"><button type="button">✕</button>';
+          div.querySelector('button').addEventListener('click', function(){
+            files.splice(i,1);
+            renderThumbs();
+          });
+          thumbs.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  }
+  wireUpload('logoUpload', 'logoThumbs', false);
+  wireUpload('imagesUpload', 'imageThumbs', true);
+
+  /* ---- Submit ---- */
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    document.getElementById('successBizName').textContent = document.getElementById('bizName').value || 'your business';
+    modalBody.parentElement.style.display = 'none';
+    successView.style.display = 'block';
+  });
+
+  overlay.addEventListener('transitionend', function(){});
+  // reset success view whenever modal is reopened after a completed submission
+  document.querySelectorAll('.js-begin').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (successView.style.display === 'block'){
+        successView.style.display = 'none';
+        modalBody.parentElement.style.display = 'block';
+        form.reset();
+        document.getElementById('logoThumbs').innerHTML = '';
+        document.getElementById('imageThumbs').innerHTML = '';
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
